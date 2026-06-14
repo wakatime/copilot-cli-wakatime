@@ -6,21 +6,10 @@ The plugin installs [wakatime-cli][wakatime-cli] into `~/.wakatime/`, checks for
 
 ## Install
 
-From the official Copilot CLI plugin marketplace flow:
-
 ```sh
 copilot plugin marketplace add wakatime/copilot-cli-wakatime
 copilot plugin install copilot-cli-wakatime@wakatime
 ```
-
-For local development:
-
-```sh
-copilot plugin marketplace add /path/to/copilot-cli-wakatime
-copilot plugin install copilot-cli-wakatime@wakatime
-```
-
-Copilot caches installed plugins. Re-run the install command after local edits.
 
 ## Configuration
 
