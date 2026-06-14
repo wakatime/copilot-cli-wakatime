@@ -1,0 +1,23 @@
+{
+  "name": "copilot-cli-wakatime",
+  "description": "WakaTime plugin for GitHub Copilot CLI - Track your AI usage, lines of code generated, and time spent prompting AI",
+  "version": "1.0.0",
+  "author": {
+    "name": "WakaTime"
+  },
+  "homepage": "https://github.com/wakatime/copilot-cli-wakatime",
+  "repository": "https://github.com/wakatime/copilot-cli-wakatime",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "time-tracking",
+    "hooks",
+    "productivity",
+    "metrics"
+  ],
+  "category": "productivity",
+  "tags": [
+    "productivity",
+    "metrics"
+  ],
+  "hooks": "hooks/hooks.json"
+}

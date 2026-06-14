@@ -1,0 +1,28 @@
+{
+  "name": "copilot-cli-wakatime",
+  "version": "1.0.0",
+  "description": "WakaTime plugin for GitHub Copilot CLI",
+  "bin": {
+    "copilot-cli-wakatime": "bin/copilot-cli-wakatime.js"
+  },
+  "scripts": {
+    "test": "node --check bin/copilot-cli-wakatime.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wakatime/copilot-cli-wakatime.git"
+  },
+  "keywords": [
+    "copilot",
+    "copilot-cli",
+    "wakatime",
+    "time-tracking",
+    "ai"
+  ],
+  "author": "WakaTime",
+  "license": "BSD-3-Clause",
+  "bugs": {
+    "url": "https://github.com/wakatime/copilot-cli-wakatime/issues"
+  },
+  "homepage": "https://github.com/wakatime/copilot-cli-wakatime#readme"
+}
