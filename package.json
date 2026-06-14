@@ -1,6 +1,6 @@
 {
   "name": "copilot-cli-wakatime",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "WakaTime plugin for GitHub Copilot CLI",
   "bin": {
     "copilot-cli-wakatime": "bin/copilot-cli-wakatime.js"

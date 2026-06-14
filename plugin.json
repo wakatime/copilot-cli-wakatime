@@ -1,7 +1,7 @@
 {
   "name": "copilot-cli-wakatime",
   "description": "WakaTime plugin for GitHub Copilot CLI - Track your AI usage, lines of code generated, and time spent prompting AI",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "WakaTime"
   },

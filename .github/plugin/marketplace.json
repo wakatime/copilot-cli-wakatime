@@ -2,7 +2,7 @@
   "name": "wakatime",
   "metadata": {
     "description": "WakaTime plugin for GitHub Copilot CLI",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "owner": {
     "name": "WakaTime"
@@ -12,7 +12,7 @@
       "name": "copilot-cli-wakatime",
       "source": "./",
       "description": "WakaTime plugin for GitHub Copilot CLI - Track your AI usage, lines of code generated, and time spent prompting AI",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/wakatime/copilot-cli-wakatime",
       "repository": "https://github.com/wakatime/copilot-cli-wakatime",
       "license": "BSD-3-Clause",
