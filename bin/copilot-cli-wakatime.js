@@ -33,10 +33,11 @@ async function main() {
     log('DEBUG', JSON.stringify(input, null, 2));
   }
 
-  if (!shouldHandleHook(input)) return;
+  const shouldCheckForUpdate = shouldCheckForCliUpdate(input);
+  if (!shouldCheckForUpdate && !shouldSyncAiHeartbeats(input)) return;
 
-  const cliPath = await ensureWakatimeCli();
-  await syncAiHeartbeats(cliPath, input);
+  const cliPath = await ensureWakatimeCli(shouldCheckForUpdate);
+  if (!shouldCheckForUpdate) await syncAiHeartbeats(cliPath, input);
 }
 
 function launchBackground() {
@@ -84,7 +85,11 @@ function normalizeInput(input) {
   };
 }
 
-function shouldHandleHook(input) {
+function shouldCheckForCliUpdate(input) {
+  return normalizeEventName(normalizeInput(input).eventName) === 'sessionStart';
+}
+
+function shouldSyncAiHeartbeats(input) {
   const eventName = normalizeEventName(normalizeInput(input).eventName);
   if (eventName === 'userPromptSubmitted') return true;
   if (eventName === 'postToolUse') return isFileEditTool(input);
@@ -94,6 +99,7 @@ function shouldHandleHook(input) {
 function normalizeEventName(eventName) {
   const names = {
     PostToolUse: 'postToolUse',
+    SessionStart: 'sessionStart',
     UserPromptSubmit: 'userPromptSubmitted',
   };
   return names[eventName] || eventName;
@@ -147,7 +153,7 @@ async function getCopilotVersion() {
   }
 }
 
-async function ensureWakatimeCli() {
+async function ensureWakatimeCli(checkLatest = false) {
   const cliPath = getCliLocation();
   fs.mkdirSync(getWakatimeDir(), { recursive: true });
 
@@ -156,7 +162,7 @@ async function ensureWakatimeCli() {
     return cliPath;
   }
 
-  if (!(await isCliLatest(cliPath))) {
+  if (checkLatest && !(await isCliLatest(cliPath))) {
     await installCli();
   }
 
@@ -173,12 +179,6 @@ async function isCliLatest(cliPath) {
 
     const legacyTag = legacyReleaseTag();
     if (legacyTag) return currentVersion === legacyTag;
-
-    const lastChecked = Number(readInternalState().cliVersionLastChecked || 0);
-    if (lastChecked && lastChecked + 4 * 3600 > nowSeconds()) {
-      log('DEBUG', `Skip checking for wakatime-cli updates because recently checked ${Math.round(nowSeconds() - lastChecked)} seconds ago.`);
-      return true;
-    }
 
     const latest = await getLatestCliVersion();
     if (!latest) return true;
@@ -200,7 +200,6 @@ async function getLatestCliVersion() {
 
     const latest = response.body.tag_name || '';
     log('DEBUG', `Latest wakatime-cli version from GitHub: ${latest}`);
-    writeInternalState({ ...readInternalState(), cliVersionLastChecked: nowSeconds() });
     return latest;
   } catch (error) {
     logException('WARN', error);
@@ -587,24 +586,6 @@ function getSetting(section, key) {
   return undefined;
 }
 
-function readInternalState() {
-  try {
-    return JSON.parse(fs.readFileSync(getInternalStateFile(), 'utf8'));
-  } catch (_) {
-    return {};
-  }
-}
-
-function writeInternalState(state) {
-  const file = getInternalStateFile();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(state, null, 2));
-}
-
-function getInternalStateFile() {
-  return path.join(getPluginDataDir(), 'internal.json');
-}
-
 function getConfigFile() {
   return path.join(getHomeDirectory(), '.wakatime.cfg');
 }
@@ -694,8 +675,4 @@ function compareVersions(left, right) {
 
 function randomString() {
   return Math.random().toString(36).slice(2);
-}
-
-function nowSeconds() {
-  return Date.now() / 1000;
 }

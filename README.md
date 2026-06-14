@@ -2,7 +2,7 @@
 
 [WakaTime][wakatime] plugin for [GitHub Copilot CLI][copilot-cli].
 
-The plugin installs [wakatime-cli][wakatime-cli] into `~/.wakatime/` and runs after user prompts and file-edit tool events.
+The plugin installs [wakatime-cli][wakatime-cli] into `~/.wakatime/`, checks for CLI updates on session start, and syncs AI heartbeats after user prompts and file-edit tool events.
 
 ## Install
 
